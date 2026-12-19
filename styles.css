@@ -596,3 +596,23 @@ input, textarea { user-select: text; -webkit-user-select: text; font-family: inh
 .countdown.married .big {
   font-size: 20px;
 }
+
+/* Quick add from the Home Screen widget (?add): one tap anywhere opens the keyboard */
+.add-prompt {
+  position: fixed;
+  left: 0; right: 0; top: 0;
+  bottom: calc(60px + var(--safe-bottom));
+  z-index: 40;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.add-prompt .add-plus {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--send-color, var(--owner-p)); color: #fff;
+  font-size: 44px; font-weight: 600; line-height: 72px; text-align: center;
+}
+.add-prompt .add-text { font-size: 17px; font-weight: 600; color: var(--text-70); }
