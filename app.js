@@ -407,6 +407,31 @@
     $('new-text').value = '';
     updateSendButton();
     persist();
+    if (addMode) { addMode = false; showToast('Added ✓'); }
+  }
+
+  // ---- Quick add (opened from the Home Screen widget with ?add) ----
+  // iPhone Safari only opens the keyboard after a tap, so the page shows one big
+  // "tap to type" layer: the first tap anywhere puts the cursor in the note box.
+  let addMode = false;
+  function startQuickAdd() {
+    const params = new URLSearchParams(location.search);
+    if (!params.has('add')) return;
+    history.replaceState(null, '', location.pathname + location.hash);
+    addMode = true;
+    setTab('today');
+    const input = $('new-text');
+    const layer = document.createElement('div');
+    layer.className = 'add-prompt';
+    layer.innerHTML = '<div class="add-plus">+</div><div class="add-text">Tap anywhere to type a note</div>';
+    const go = (e) => {
+      if (e) e.preventDefault();
+      layer.remove();
+      input.focus();
+    };
+    layer.addEventListener('click', go);
+    document.body.appendChild(layer);
+    input.addEventListener('focus', () => layer.remove(), { once: true });
   }
 
   function toggleStrike(id) {
@@ -836,6 +861,7 @@
     setInterval(renderCountdown, 60 * 60 * 1000); // hourly
     render();
     updateSendButton();
+    startQuickAdd();
 
     // Initial cloud pull, then poll while visible.
     pullFromServer();
